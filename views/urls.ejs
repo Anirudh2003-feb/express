@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your URLs</title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+  <nav>
+    <% if (user) { %>
+      Logged in as <%= user.username %> | <a href="/logout">Logout</a> | <a href="/urls">My URLs</a>
+    <% } else { %>
+      <a href="/login">Login</a> | <a href="/signup">Signup</a>
+    <% } %>
+  </nav>
+
+  <h1>Your Saved URLs</h1>
+
+  <form method="get" action="/urls">
+    <input type="text" name="q" placeholder="Search..." value="<%= q %>" />
+    <button type="submit">Search</button>
+  </form>
+
+  <a href="/urls/new">Add new URL</a>
+
+  <table border="1" style="margin-top:10px; width:100%;">
+    <thead>
+      <tr><th>Title</th><th>Short</th><th>Original</th><th>Added</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% if (!urls || urls.length === 0) { %>
+        <tr><td colspan="5">No URLs found</td></tr>
+      <% } %>
+      <% urls.forEach(function(u){ %>
+        <tr>
+          <td><%= u.title %></td>
+          <td><a href="<%= baseUrl %>/<%= u.shortCode %>"><%= baseUrl %>/<%= u.shortCode %></a></td>
+          <td><a href="<%= u.originalUrl %>" target="_blank"><%= u.originalUrl %></a></td>
+          <td><%= new Date(u.createdAt).toLocaleString() %></td>
+          <td>
+            <a href="/urls/<%= u._id %>/edit">Edit</a>
+            <form action="/urls/<%= u._id %>/delete" method="post" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div>
+    <% if (page > 1) { %>
+      <a href="/urls?page=<%= page-1 %>&q=<%= encodeURIComponent(q) %>">Prev</a>
+    <% } %>
+    Page <%= page %> of <%= totalPages %>
+    <% if (page < totalPages) { %>
+      <a href="/urls?page=<%= page+1 %>&q=<%= encodeURIComponent(q) %>">Next</a>
+    <% } %>
+  </div>
+</body>
+</html>

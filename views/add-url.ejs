@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add URL</title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+  <nav>
+    <a href="/urls">My URLs</a> | <a href="/logout">Logout</a>
+  </nav>
+
+  <h1>Add New URL</h1>
+  <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
+  <form method="post" action="/urls">
+    <label>Title</label><br/>
+    <input name="title" value="<%= values.title || '' %>" required /><br/>
+    <label>Original URL</label><br/>
+    <input name="originalUrl" value="<%= values.originalUrl || '' %>" required /><br/>
+    <button type="submit">Create</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* 🌟 Global Styles */
+body {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* 🌟 Header */
+h1 {
+  color: #1d3557;
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* 🌟 Navbar */
+nav {
+  background-color: #457b9d;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+  color: #f1faee;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+  background-color: #1d3557;
+  transform: translateY(-2px);
+}
+
+/* 🌟 Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+table th {
+  background-color: #1d3557;
+  color: white;
+  text-align: left;
+  padding: 12px 15px;
+  font-weight: 600;
+}
+
+table td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* 🌟 Buttons (optional) */
+button {
+  background-color: #457b9d;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-weight: 500;
+}
+
+button:hover {
+  background-color: #1d3557;
+}
+
+/* 🌟 Responsive Design */
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  table th, table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  body {
+    padding: 12px;
+  }
+}
